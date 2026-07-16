@@ -144,7 +144,7 @@ public final class PctBoard extends JPanel implements ActionListener {
 	int x = 0;
 	int xblock = 0;
 	int y = 0;
-	try (BufferedReader input =  Files.newBufferedReader(infile.toPath())) {
+	try (BufferedReader input = Files.newBufferedReader(infile.toPath())) {
 	    String line;
 	    try {
 		line = input.readLine();
