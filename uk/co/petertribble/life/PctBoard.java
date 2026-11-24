@@ -103,7 +103,7 @@ public final class PctBoard extends JPanel implements ActionListener {
     /**
      * Populate the board with random data.
      *
-     * @param cellDensity the frcation of the board to be covered by cells
+     * @param cellDensity the fraction of the board to be covered by cells
      */
     public void randomize(final double cellDensity) {
 	for (int i = 0; i < boardSize; i++) {
