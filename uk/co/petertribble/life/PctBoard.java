@@ -80,7 +80,8 @@ public final class PctBoard extends JPanel implements ActionListener {
      * @param ncellSize the size of each cell
      * @param cellGap the gap left between cells
      */
-    public PctBoard(final int nboardSize, final int ncellSize,
+    public PctBoard(final int nboardSize,
+		    final int ncellSize,
 		    final int cellGap) {
 	super();
 	boardSize = nboardSize;
@@ -225,16 +226,16 @@ public final class PctBoard extends JPanel implements ActionListener {
 		    + oldgen[i + 2][boardSize];
 	}
 	for (int j = 0; j < boardSize; j++) {
-		newgen[0][j + 1] = oldgen[0][j]
-		    + oldgen[0][j + 2]
-		    + oldgen[1][j]
-		    + oldgen[1][j + 1]
-		    + oldgen[1][j + 2];
-		newgen[boardSize + 1][j + 1] = oldgen[boardSize + 1][j]
-		    + oldgen[boardSize + 1][j + 2]
-		    + oldgen[boardSize][j]
-		    + oldgen[boardSize][j + 1]
-		    + oldgen[boardSize][j + 2];
+	    newgen[0][j + 1] = oldgen[0][j]
+		+ oldgen[0][j + 2]
+		+ oldgen[1][j]
+		+ oldgen[1][j + 1]
+		+ oldgen[1][j + 2];
+	    newgen[boardSize + 1][j + 1] = oldgen[boardSize + 1][j]
+		+ oldgen[boardSize + 1][j + 2]
+		+ oldgen[boardSize][j]
+		+ oldgen[boardSize][j + 1]
+		+ oldgen[boardSize][j + 2];
 	}
 	// end edges
 	// do corners
