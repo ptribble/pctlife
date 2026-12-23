@@ -27,10 +27,12 @@ import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -349,6 +351,23 @@ public final class PctBoard extends JPanel implements ActionListener {
     public void setDelay(final int idelay) {
 	if (timer != null) {
 	    timer.setDelay(idelay);
+	}
+    }
+
+    /**
+     * Save the board to a file. The output will be a file in png format
+     * called life.png in the current directory.
+     */
+    public void saveToFile() {
+	BufferedImage bimg = new BufferedImage(this.getSize().width,
+					       this.getSize().height,
+					       BufferedImage.TYPE_INT_ARGB);
+	Graphics g = bimg.createGraphics();
+	this.paint(g);
+	g.dispose();
+	try {
+	    ImageIO.write(bimg, "png", new File("life.png"));
+	} catch (Exception e) {
 	}
     }
 

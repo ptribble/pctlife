@@ -120,6 +120,10 @@ public final class PctLife extends JFrame implements ActionListener {
      * Menu button to stop the current game.
      */
     private JMenuItem stopItem;
+    /**
+     * Menu button to save the current game as a png image.
+     */
+    private JMenuItem saveItem;
 
     /**
      * Construct a new PctLife instance, starting with a random pattern.
@@ -151,8 +155,11 @@ public final class PctLife extends JFrame implements ActionListener {
 	exitItem.addActionListener(this);
 	stopItem = new JMenuItem("Stop/Start", KeyEvent.VK_S);
 	stopItem.addActionListener(this);
+	saveItem = new JMenuItem("Save to png", KeyEvent.VK_G);
+	saveItem.addActionListener(this);
 	jmf.add(newItem);
 	jmf.add(stopItem);
+	jmf.add(saveItem);
 	jmf.addSeparator();
 	jmf.add(exitItem);
 
@@ -190,6 +197,8 @@ public final class PctLife extends JFrame implements ActionListener {
 	    board.randomize(cellDensity);
 	} else if (aev.getSource() == stopItem) {
 	    board.stopstart();
+	} else if (aev.getSource() == saveItem) {
+	    board.saveToFile();
 	} else if (aev.getSource() == exitItem) {
 	    System.exit(0);
 	}
