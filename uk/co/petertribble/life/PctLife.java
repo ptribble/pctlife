@@ -124,6 +124,10 @@ public final class PctLife extends JFrame implements ActionListener {
      * Menu button to save the current game as a png image.
      */
     private JMenuItem saveItem;
+    /**
+     * Menu button to print the current game.
+     */
+    private JMenuItem printItem;
 
     /**
      * Construct a new PctLife instance, starting with a random pattern.
@@ -157,9 +161,12 @@ public final class PctLife extends JFrame implements ActionListener {
 	stopItem.addActionListener(this);
 	saveItem = new JMenuItem("Save to png", KeyEvent.VK_G);
 	saveItem.addActionListener(this);
+	printItem = new JMenuItem("Send to Printer", KeyEvent.VK_P);
+	printItem.addActionListener(new PctPrinter(this));
 	jmf.add(newItem);
 	jmf.add(stopItem);
 	jmf.add(saveItem);
+	jmf.add(printItem);
 	jmf.addSeparator();
 	jmf.add(exitItem);
 
